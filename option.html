@@ -62,7 +62,7 @@
 </div></section>
 
 <section><div class="wrap">
-  <h2>逐年報酬：大盤的大多頭，<em>它跟不上</em></h2>
+  <h2>逐年報酬：獲利<em>集中在少數幾年</em></h2>
   <div class="legend"><span><i style="background:var(--opt)"></i>Put 價差</span><span><i style="background:var(--base)"></i>加權指數（不含股息）</span></div>
   <div class="chart" id="c-yr" role="img" aria-label="2012 到 2026 逐年報酬，數字見下方表格"></div>
   <p class="note" id="yr-note"></p>
@@ -80,7 +80,7 @@
   <h2>換個假設，結果差很多</h2>
   <p class="lead">每期的優勢很薄，成交價差一點、規則改一條，結果就不同。</p>
   <div class="scroll"><table id="t-case"></table></div>
-  <p class="note">滑價以當天價平附近報價的買賣價差為單位：主要情境扣半個，加倍情境扣一個。「不設權利金下限」是回頭看才知道比較好，即時程式沒有這樣做。</p>
+  <p class="note">滑價以當天價平附近報價的買賣價差為單位：主要情境扣半個，加倍情境扣一個。程式沒賣成時會整天每 5 分鐘重試；「每天只在收盤試一次」少賣了 125 期，差距就這麼大。「不設權利金下限」是回頭看才知道比較好，程式沒有這樣做。</p>
   <div class="scroll"><table id="t-era"></table></div>
   <p class="note">每單位保證金損益 = 每期損益 ÷ 那一組的保證金。</p>
 </div></section>
@@ -88,12 +88,12 @@
 <section><div class="wrap">
   <h2>這條曲線的限制</h2>
   <div class="limits">
-    <div><h3>成交價是估的</h3><p>期交所的日資料只有收盤前最後一筆報價，單一履約價常常寬到不能用。這裡用當天各檔合理的報價擬合出價差的合理價，再扣滑價。</p></div>
+    <div><h3>成交價是估的</h3><p>期交所的日資料只有收盤前最後一筆報價，單一履約價常常寬到不能用。這裡用當天各檔合理的報價擬合出價差的合理價，再扣滑價；盤中和夜盤的價格用台指期 5 分 K 的漲跌推算。</p></div>
     <div><h3>早期的寬度比較小</h3><p>150 點是照 4.2 萬點的指數訂的。指數較低時照比例縮小，但履約價最少隔一檔，2023 年以前大多只能做 50 點。權利金下限與每組資金跟著換算。</p></div>
     <div><h3>規則是後來才定的</h3><p>寬度、權利金下限、濾網與每組資金，都是 2026 年看過歷史資料後決定的，回測涵蓋的正是那段歷史。</p></div>
-    <div><h3>從週選上市開始</h3><p>2012 年 11 月以前只有月選，一年 12 期，和現在的做法不同，沒有畫進來。同一套規則在 2002 到 2012 年是虧損的，約 −15%。</p></div>
+    <div><h3>從週選上市開始</h3><p>2012 年 11 月以前只有月選，一年 12 期，和現在的做法不同，沒有畫進來。同一套規則在 2002 到 2012 年大約打平，25 萬剩 24.9 萬。</p></div>
     <div><h3>和逐筆回測比較</h3><p>2026 年 7 月底到 11 月初有逐筆資料，兩種算法賣的都是 18 期；日資料版賺得比較少，偏保守。</p></div>
-    <div><h3>費率用現在的</h3><p>手續費每口 15 元與現行交易稅率套用到整段期間，早年的實際成本比較高。</p></div>
+    <div><h3>費率用現在的</h3><p>手續費每口 15 元與現行交易稅率套用到整段期間，沒有照各年代的實際費率調整。</p></div>
   </div>
   <details><summary id="tr-sum"></summary><div class="scroll"><table id="t-tr"></table></div></details>
 </div></section>
@@ -114,7 +114,7 @@ set('#k-end', wan(M['期末權益'])); set('#k-end-s', `${OPT.start}～${OPT.aso
 const up = OPT.yr.opt.filter(v => v > 0).length, beat = OPT.yr.opt.filter((v, i) => v > OPT.yr.tw[i]).length;
 set('#yr-note', `${OPT.yr.y.length} 個年度裡 ${up} 年賺錢、${beat} 年贏過加權指數。2012 年自 11 月 21 日起算，2026 年到 ${OPT.asof.slice(5).replace('-', ' 月 ')} 日。`);
 const w0 = OPT.dd.opt.indexOf(Math.min(...OPT.dd.opt));
-set('#dd-note', `最深在 ${M['回撤低點']}。單期的虧損有上限，連續虧損沒有：每期最多虧約 5%，連虧幾期就會疊成這麼深的回撤。`);
+set('#dd-note', `最深在 ${M['回撤低點']}。單期的虧損有上限，連續虧損沒有：每期最多虧約 5%，虧的期數一多，就會疊成這麼深的回撤。`);
 const tb = (id, head, rows, main) => { $(id).innerHTML = '<thead><tr>' + head.map(t => `<th scope="col">${t}</th>`).join('') + '</tr></thead><tbody>' + rows.map((r, i) => `<tr${i === main ? ' class="main"' : ''}>` + r.map(c => `<td>${c}</td>`).join('') + '</tr>').join('') + '</tbody>'; };
 tb('#t-yr', ['年', 'Put 價差', '加權指數'], OPT.yr.y.map((y, i) => [y, pct(OPT.yr.opt[i]), pct(OPT.yr.tw[i])]));
 const NM = { '主要': '主要（網頁上的曲線）', '滑價加倍（兩腳都吃對手價）': '滑價加倍' };
@@ -126,7 +126,7 @@ let draw, go;
 const step = p => { const k = draw(p < .02 ? .02 : p), d = E.d[k]; $('#r-yr').innerHTML = `${d.slice(0, 4)}<small>${+d.slice(5, 7)} 月</small>`; for (const q of ['opt', 'nf', 'tw']) set('#r-' + q, wan(E[q][k] * 25e4)); };
 go = scrub($('#race'), p => draw && step(p));
 onResize(() => {
-  draw = lineChart($('#c-race'), { d: E.d, base: 1, log: true, min: .3, max: 7.4, ticks: [.4, 1, 2, 4], fmt: (v, l) => l ? wan(v * 25e4) : v * 25 + ' 萬',
+  draw = lineChart($('#c-race'), { d: E.d, base: 1, log: true, min: .7, max: 8, ticks: [1, 2, 4], fmt: (v, l) => l ? wan(v * 25e4) : v * 25 + ' 萬',
     s: [{ name: '加權指數', color: '--base', v: E.tw }, { name: '不看濾網', color: '--crit', v: E.nf, dash: true }, { name: 'Put 價差', color: '--opt', v: E.opt }] });
   go();
   payoff($('#c-pay'), 150, 65);
