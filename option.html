@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>選擇權 Put 價差策略</title>
+<meta name="description" content="每期結算後賣價平 Put 價差、抱到結算的程式策略，與 2012 年週選上市以來的回測曲線。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@900&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="portal.html">台股程式交易</a>
+  <nav aria-label="策略"><a href="index.html">SRF 網格</a><a href="option.html" aria-current="page">選擇權價差</a></nav>
+</div></header>
+<main>
+
+<section><div class="wrap">
+  <h1>每期賣一次<br><em>Put 價差</em></h1>
+  <p class="lead" style="margin-top:20px">台指選擇權每次結算後，如果大盤日線偏多，就賣出下一期的價平 Put，同時買進更低一檔的 Put 當保險，抱到結算。大盤不跌就收下權利金；跌再多，賠的錢也有上限。</p>
+  <div class="kpis">
+    <div><b id="k-ann"></b><span>回測年化報酬</span><small id="k-ann-s"></small></div>
+    <div><b id="k-mdd"></b><span>回測最大回撤</span><small id="k-mdd-s"></small></div>
+    <div><b id="k-win"></b><span>每期勝率</span><small id="k-win-s"></small></div>
+    <div><b id="k-end"></b><span>25 萬變成</span><small id="k-end-s"></small></div>
+  </div>
+</div></section>
+
+<section class="scrub" id="race" aria-label="回測權益曲線"><div class="stick wrap">
+  <h2>從週選上市畫到現在</h2>
+  <div class="race">
+    <div class="yr num" id="r-yr"></div>
+    <dl>
+      <div><dt><i style="background:var(--opt)"></i>Put 價差</dt><dd id="r-opt"></dd></div>
+      <div><dt><i style="background:var(--crit)"></i>不看濾網</dt><dd id="r-nf"></dd></div>
+      <div><dt><i style="background:var(--base)"></i>加權指數</dt><dd id="r-tw"></dd></div>
+    </dl>
+  </div>
+  <div class="chart" id="c-race" role="img" aria-label="Put 價差、不看濾網的 Put 價差與加權指數，從 2012 年 11 月的 25 萬開始的權益曲線，對數刻度；逐年數字見下方表格"></div>
+  <p class="note">對數刻度，25 萬起。加權指數不含股息。已扣手續費、期交稅與估計的買賣價差。</p>
+</div></section>
+
+<section><div class="wrap two">
+  <div>
+    <h2>最多賺賠多少，<em>賣出時就定了</em></h2>
+    <p class="lead">賣價平 Put、買低 150 點的 Put，淨收至少 65 點。結算價在賣出的履約價以上，65 點全收；低於買進的履約價，賠 85 點，再跌也不會多賠。</p>
+    <p class="note">1 點 50 元，一組的保證金 7,500 元。</p>
+  </div>
+  <div class="chart s" id="c-pay" role="img" aria-label="一組 Put 價差的到期損益：最多賺 65 點 3,250 元，最多賠 85 點 4,250 元"></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>每一期都做一樣的事</h2>
+  <ol class="steps">
+    <li><h3>等結算</h3><p>前一期結算、部位歸零之後，才看下一期。現在週三、週五各結算一次。</p></li>
+    <li><h3>看濾網</h3><p>加權指數 20 日均線往上，而且 MACD 柱狀體大於 0 才賣。不符合就等，之後每天收盤再看一次。</p></li>
+    <li><h3>算組數</h3><p>可動用資金每 8 萬元賣一組。每組最多賠 4,250 元，約占那 8 萬的 5%。</p></li>
+    <li><h3>抱到結算</h3><p>不停利、不停損、不加碼。淨權利金收不到 65 點就不賣。</p></li>
+  </ol>
+</div></section>
+
+<section><div class="wrap">
+  <h2>逐年報酬：大盤的大多頭，<em>它跟不上</em></h2>
+  <div class="legend"><span><i style="background:var(--opt)"></i>Put 價差</span><span><i style="background:var(--base)"></i>加權指數（不含股息）</span></div>
+  <div class="chart" id="c-yr" role="img" aria-label="2012 到 2026 逐年報酬，數字見下方表格"></div>
+  <p class="note" id="yr-note"></p>
+  <details><summary>逐年數字</summary><div class="scroll"><table id="t-yr"></table></div></details>
+</div></section>
+
+<section><div class="wrap">
+  <h2>回撤：離前高還差多少</h2>
+  <div class="legend"><span><i style="background:var(--opt)"></i>Put 價差</span><span><i style="background:var(--base)"></i>加權指數</span></div>
+  <div class="chart s" id="c-dd" role="img" aria-label="Put 價差與加權指數的回撤曲線"></div>
+  <p class="note" id="dd-note"></p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>換個假設，結果差很多</h2>
+  <p class="lead">每期的優勢很薄，成交價差一點、規則改一條，結果就不同。</p>
+  <div class="scroll"><table id="t-case"></table></div>
+  <p class="note">滑價以當天價平附近報價的買賣價差為單位：主要情境扣半個，加倍情境扣一個。「不設權利金下限」是回頭看才知道比較好，即時程式沒有這樣做。</p>
+  <div class="scroll"><table id="t-era"></table></div>
+  <p class="note">每單位保證金損益 = 每期損益 ÷ 那一組的保證金。</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>這條曲線的限制</h2>
+  <div class="limits">
+    <div><h3>成交價是估的</h3><p>期交所的日資料只有收盤前最後一筆報價，單一履約價常常寬到不能用。這裡用當天各檔合理的報價擬合出價差的合理價，再扣滑價。</p></div>
+    <div><h3>早期的寬度比較小</h3><p>150 點是照 4.2 萬點的指數訂的。指數較低時照比例縮小，但履約價最少隔一檔，2023 年以前大多只能做 50 點。權利金下限與每組資金跟著換算。</p></div>
+    <div><h3>規則是後來才定的</h3><p>寬度、權利金下限、濾網與每組資金，都是 2026 年看過歷史資料後決定的，回測涵蓋的正是那段歷史。</p></div>
+    <div><h3>從週選上市開始</h3><p>2012 年 11 月以前只有月選，一年 12 期，和現在的做法不同，沒有畫進來。同一套規則在 2002 到 2012 年是虧損的，約 −15%。</p></div>
+    <div><h3>和逐筆回測比較</h3><p>2026 年 7 月底到 11 月初有逐筆資料，兩種算法賣的都是 18 期；日資料版賺得比較少，偏保守。</p></div>
+    <div><h3>費率用現在的</h3><p>手續費每口 15 元與現行交易稅率套用到整段期間，早年的實際成本比較高。</p></div>
+  </div>
+  <details><summary id="tr-sum"></summary><div class="scroll"><table id="t-tr"></table></div></details>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <p>本網站為程式策略說明，並非投資建議，亦非任何金融商品之要約或推介。所列績效均為歷史回測，過去績效不代表未來表現，亦不保證最低收益。期貨與選擇權交易具高度財務槓桿，可能在短時間內產生重大損失，交易前應詳閱風險預告書並審慎評估自身財務狀況。</p>
+  <p>資料來源：臺灣期貨交易所（選擇權每日交易行情、最後結算價）、臺灣證券交易所（加權指數）、Yahoo Finance（0050）。</p>
+  <p>by <a href="https://github.com/ianyuchuang" target="_blank" rel="noopener">ianyuchuang</a></p>
+</div></footer>
+<script src="data/option.js"></script>
+<script src="assets/charts.js"></script>
+<script>
+const M = OPT.stats[0], TW = OPT.tw_stats, E = OPT.eq, neg = v => '−' + Math.abs(v) + '%', set = (id, t) => { $(id).textContent = t; };
+set('#k-ann', M['年化%'] + '%'); set('#k-ann-s', `加權指數 ${TW['年化%']}%`);
+set('#k-mdd', neg(M['最大回撤%'])); set('#k-mdd-s', `加權指數 ${neg(TW['最大回撤%'])}`);
+set('#k-win', M['勝率%'] + '%'); set('#k-win-s', `${M['期數']} 期裡賣了 ${M['有賣']} 期`);
+set('#k-end', wan(M['期末權益'])); set('#k-end-s', `${OPT.start}～${OPT.asof}`);
+const up = OPT.yr.opt.filter(v => v > 0).length, beat = OPT.yr.opt.filter((v, i) => v > OPT.yr.tw[i]).length;
+set('#yr-note', `${OPT.yr.y.length} 個年度裡 ${up} 年賺錢、${beat} 年贏過加權指數。2012 年自 11 月 21 日起算，2026 年到 ${OPT.asof.slice(5).replace('-', ' 月 ')} 日。`);
+const w0 = OPT.dd.opt.indexOf(Math.min(...OPT.dd.opt));
+set('#dd-note', `最深在 ${M['回撤低點']}。單期的虧損有上限，連續虧損沒有：每期最多虧約 5%，連虧幾期就會疊成這麼深的回撤。`);
+const tb = (id, head, rows, main) => { $(id).innerHTML = '<thead><tr>' + head.map(t => `<th scope="col">${t}</th>`).join('') + '</tr></thead><tbody>' + rows.map((r, i) => `<tr${i === main ? ' class="main"' : ''}>` + r.map(c => `<td>${c}</td>`).join('') + '</tr>').join('') + '</tbody>'; };
+tb('#t-yr', ['年', 'Put 價差', '加權指數'], OPT.yr.y.map((y, i) => [y, pct(OPT.yr.opt[i]), pct(OPT.yr.tw[i])]));
+const NM = { '主要': '主要（網頁上的曲線）', '滑價加倍（兩腳都吃對手價）': '滑價加倍' };
+tb('#t-case', ['情境', '期末權益', '年化', '最大回撤', '賣出期數', '勝率', '每組每期損益'], OPT.stats.filter(r => !r['情境'].startsWith('固定')).map(r => [NM[r['情境']] || r['情境'], wan(r['期末權益']), pct(r['年化%']), pct(r['最大回撤%']), r['有賣'], r['勝率%'] + '%', num(r['每組每期元']) + ' 元']), 0);
+tb('#t-era', ['期間', '賣出期數', '寬度中位數', '寬度占指數', '勝率', '每單位保證金損益'], OPT.era.map(r => [r['年代'], r['期數'], r['寬度'] + ' 點', r['寬度占指數'].toFixed(2) + '%', (r['勝率'] * 100).toFixed(1) + '%', pct(r['每單位保證金'] * 100)]));
+set('#tr-sum', `全部 ${OPT.trades.length} 筆交易`);
+tb('#t-tr', ['賣出日', '結算日', '到期別', '賣出 Put', '買進 Put', '淨收（點）', '結算價', '組數', '損益（元）'], OPT.trades.map(t => [t[0], t[1], t[2], t[3], t[4], t[5].toFixed(1), num(t[6]), t[7], num(t[9])]).reverse());
+let draw, go;
+const step = p => { const k = draw(p < .02 ? .02 : p), d = E.d[k]; $('#r-yr').innerHTML = `${d.slice(0, 4)}<small>${+d.slice(5, 7)} 月</small>`; for (const q of ['opt', 'nf', 'tw']) set('#r-' + q, wan(E[q][k] * 25e4)); };
+go = scrub($('#race'), p => draw && step(p));
+onResize(() => {
+  draw = lineChart($('#c-race'), { d: E.d, base: 1, log: true, min: .3, max: 7.4, ticks: [.4, 1, 2, 4], fmt: (v, l) => l ? wan(v * 25e4) : v * 25 + ' 萬',
+    s: [{ name: '加權指數', color: '--base', v: E.tw }, { name: '不看濾網', color: '--crit', v: E.nf, dash: true }, { name: 'Put 價差', color: '--opt', v: E.opt }] });
+  go();
+  payoff($('#c-pay'), 150, 65);
+  yearBars($('#c-yr'), { y: OPT.yr.y, s: [{ name: 'Put 價差', color: '--opt', v: OPT.yr.opt }, { name: '加權指數', color: '--base', v: OPT.yr.tw }] });
+  lineChart($('#c-dd'), { d: E.d, base: 0, min: -50, max: 0, ticks: [0, -10, -20, -30, -40], fmt: v => v ? '−' + Math.abs(v) + '%' : '0%', s: [{ name: '加權指數', color: '--base', v: OPT.dd.tw, label: false }, { name: 'Put 價差', color: '--opt', v: OPT.dd.opt, fill: true, label: false }] });
+});
+</script>
+</body>
+</html>

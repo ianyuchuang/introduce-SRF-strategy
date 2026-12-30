@@ -3,3 +3,10 @@
 網頁：`index.html`（原檔：`SRF 無限轉倉網格.html`）
 
 第 7 幕「漲跌回放」的資料 `const RP` 由 `python tools\gen_rp.py` 產生（讀 `D:\trade_SRF\data\0050_daily.csv`，規則同 `compare_etf.py --up-grid loss --up-trigger 0.02`，另加「上線時已在市價之上的買線不回補」），輸出整行直接取代 `index.html` 裡的 `const RP = ...;`；`--legacy` 可逐位元重現舊版資料以核對邏輯。
+
+## 入口網與選擇權 Put 價差
+
+- `portal.html`：入口網，連到兩個策略並比較 2014-10-31 起的權益。
+- `option.html`：選擇權 Put 價差策略介紹與 2012-11-21（週選上市）起的回測。
+- `assets/`：這兩頁共用的樣式與圖表；`data/option.js`：回測資料，由 `python tools\gen_option.py <web.json>` 產生
+  （web.json 由 Option 專案 `trading\longrun.py --json` 輸出；SRF 與 0050 的權益取自 `index.html` 的 `const DATA`）。

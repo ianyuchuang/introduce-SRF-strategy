@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>台股程式交易：兩個策略</title>
+<meta name="description" content="SRF 無限轉倉網格與選擇權 Put 價差，兩個全自動台股策略的規則與回測。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@900&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="portal.html">台股程式交易</a>
+  <nav aria-label="策略"><a href="index.html">SRF 網格</a><a href="option.html">選擇權價差</a></nav>
+</div></header>
+<main>
+
+<section><div class="wrap">
+  <h1>兩個全自動的<br>台股策略</h1>
+  <p class="lead" style="margin-top:20px">一個用小型 0050 期貨長期抱著大盤、回檔加碼；一個在每次選擇權結算後賣一次 Put 價差。規則、回測和它們會怎麼虧錢，都寫在各自的頁面。</p>
+  <div class="cards">
+    <a class="card" href="index.html" style="--c:var(--srf-t)">
+      <h2>SRF 無限轉倉網格</h2>
+      <p>長期持有小型 0050 期貨並每月轉倉，跌的時候分層買、漲回來分層賣，用槓桿上限管風險。</p>
+      <div class="chart" id="m-srf" aria-hidden="true"></div>
+      <dl><div><dt>年化報酬</dt><dd>49.5%</dd></div><div><dt>最大回撤</dt><dd>−58.2%</dd></div><div><dt>回測期間</dt><dd>2014～2026</dd></div></dl>
+      <span class="go">看 SRF 策略 →</span>
+    </a>
+    <a class="card" href="option.html" style="--c:var(--opt-t)">
+      <h2>選擇權 Put 價差</h2>
+      <p>大盤日線偏多時，賣價平 Put、買低一檔 Put，抱到結算。每期最多賠多少，賣出時就知道。</p>
+      <div class="chart" id="m-opt" aria-hidden="true"></div>
+      <dl><div><dt>年化報酬</dt><dd id="o-ann"></dd></div><div><dt>最大回撤</dt><dd id="o-mdd"></dd></div><div><dt>回測期間</dt><dd>2012～2026</dd></div></dl>
+      <span class="go">看選擇權策略 →</span>
+    </a>
+  </div>
+  <p class="note">卡片上的小圖各用自己的刻度，要比高低請看下面同一張圖。</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>同一天、同樣 25 萬</h2>
+  <p class="lead" id="cmp-lead"></p>
+  <div class="legend" style="margin-top:18px"><span><i style="background:var(--srf)"></i>SRF 網格</span><span><i style="background:var(--opt)"></i>Put 價差</span><span><i style="background:var(--base)"></i>0050 含息</span></div>
+  <div class="chart" id="c-cmp" role="img" aria-label="2014 年 10 月起 SRF、Put 價差與 0050 含息的權益曲線，對數刻度"></div>
+  <p class="note">對數刻度，2014-10-31～2026-09-24。SRF 未含轉倉成本，而且口數隨權益放大到實際流動性做不到的程度，只能看規則之間的相對差別。</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>差在哪裡</h2>
+  <div class="scroll"><table>
+    <thead><tr><th scope="col"></th><th scope="col">SRF 網格</th><th scope="col">Put 價差</th></tr></thead>
+    <tbody>
+      <tr><td>商品</td><td>小型臺灣 50 ETF 期貨</td><td>台指選擇權</td></tr>
+      <tr><td>靠什麼賺</td><td>大盤長期上漲，加上來回價差</td><td>大盤在結算前沒有跌</td></tr>
+      <tr><td>持有多久</td><td>一直持有，每月轉倉</td><td>幾天，抱到結算</td></tr>
+      <tr><td>單次虧損</td><td>沒有上限，可能被追繳</td><td>有上限，賣出時就固定</td></tr>
+      <tr><td>最怕什麼</td><td>長空頭、急殺</td><td>連續幾期小跌</td></tr>
+    </tbody></table></div>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <p>本網站為程式策略說明，並非投資建議，亦非任何金融商品之要約或推介。所列績效均為歷史回測，過去績效不代表未來表現，亦不保證最低收益。期貨與選擇權交易具高度財務槓桿，可能在短時間內產生重大損失，交易前應詳閱風險預告書並審慎評估自身財務狀況。</p>
+  <p>資料來源：臺灣期貨交易所（選擇權每日交易行情、最後結算價）、臺灣證券交易所（加權指數）、Yahoo Finance（0050）。</p>
+  <p>by <a href="https://github.com/ianyuchuang" target="_blank" rel="noopener">ianyuchuang</a></p>
+</div></footer>
+<script src="data/option.js"></script>
+<script src="assets/charts.js"></script>
+<script>
+const C = OPT.cmp, M = OPT.stats[0], n = C.d.length - 1;
+$('#o-ann').textContent = M['年化%'] + '%'; $('#o-mdd').textContent = '−' + Math.abs(M['最大回撤%']) + '%';
+$('#cmp-lead').textContent = `從 SRF 回測的起點開始，SRF 變成 ${wan(C.srf[n] * 25e4)}，0050 含息 ${wan(C.s50[n] * 25e4)}，Put 價差 ${wan(C.opt[n] * 25e4)}。`;
+onResize(() => {
+  lineChart($('#m-srf'), { d: C.d, mini: true, log: true, base: Math.min(...C.srf), s: [{ color: '--srf', v: C.srf, fill: true }] });
+  lineChart($('#m-opt'), { d: OPT.eq.d, mini: true, log: true, base: Math.min(...OPT.eq.opt), s: [{ color: '--opt', v: OPT.eq.opt, fill: true }] });
+  lineChart($('#c-cmp'), { d: C.d, base: 1, log: true, min: .6, max: 150, ticks: [1, 4, 10, 40, 100], fmt: (v, l) => l ? wan(v * 25e4) : (v * 25).toLocaleString('en-US') + ' 萬',
+    s: [{ name: '0050 含息', color: '--base', v: C.s50 }, { name: 'Put 價差', color: '--opt', v: C.opt }, { name: 'SRF 網格', color: '--srf', v: C.srf }] });
+});
+</script>
+</body>
+</html>
