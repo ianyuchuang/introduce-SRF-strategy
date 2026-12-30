@@ -1,7 +1,7 @@
-"""產生 index.html 第 7 幕「漲跌回放」的 `const RP` 資料。
+"""產生 srf.html 第 7 幕「漲跌回放」的 `const RP` 資料。
 
 用法：
-    python tools/gen_rp.py            # 輸出可直接貼進 index.html 的一行：const RP = {...};
+    python tools/gen_rp.py            # 輸出可直接貼進 srf.html 的一行：const RP = {...};
     python tools/gen_rp.py --legacy   # 重現舊版資料（沒有「上線不回補」規則、舊事件文字），用來核對邏輯
 
 規則以 D:\\trade_SRF\\tools\\research\\compare_etf.py 的 srf()（--up-grid loss --up-trigger 0.02）為準：

@@ -1,10 +1,10 @@
-"""產生 data/option.js（入口網 index／option.html 共用的資料）。
+"""產生 data/option.js（入口網 index.html 與 option.html 共用的資料）。
 
 用法：
     1. 在 Option 專案的 trading 目錄：python longrun.py --json cache/history/web.json
     2. python tools/gen_option.py D:/code/Option/trading/cache/history/web.json
 
-SRF、0050 的權益取自 SRF 網頁（srf 那一頁的 const DATA），Option 對齊同一組日期（起點 2014-10-31 = 1）。
+SRF、0050 的權益取自 srf.html 的 const DATA，Option 對齊同一組日期（起點 2014-10-31 = 1）。
 """
 import bisect
 import json
@@ -12,7 +12,7 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRF_PAGE = os.path.join(ROOT, "index.html")
+SRF_PAGE = os.path.join(ROOT, "srf.html")
 
 
 def main():
