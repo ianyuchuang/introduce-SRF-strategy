@@ -64,7 +64,7 @@
   <div class="stack fill">
     <div class="say" data-a="0,0.25"><span class="n">1</span><h2>等結算</h2><p>前一期結算、部位歸零之後，才看下一期。現在週三、週五各結算一次。</p></div>
     <div class="say" data-a="0.25,0.5"><span class="n">2</span><h2>看濾網</h2><p>加權指數 20 日均線往上，而且 MACD 柱狀體大於 0 才賣。不符合就等，之後每天收盤再看一次。</p></div>
-    <div class="say" data-a="0.5,0.75"><span class="n">3</span><h2>算組數</h2><p>帳戶權益每 16 萬元賣一組，最少一組，每一期重算。賺了組數變多，賠了變少，這就是複利。</p></div>
+    <div class="say" data-a="0.5,0.75"><span class="n">3</span><h2>算組數</h2><p>帳戶權益每 8 萬元賣一組，最少一組，每一期重算。賺了組數變多，賠了變少，這就是複利。</p></div>
     <div class="say" data-a="0.75"><span class="n">4</span><h2>抱到結算</h2><p>不停利、不停損。淨權利金收不到 58 點就不賣。</p></div>
   </div>
   <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -113,7 +113,7 @@
   <div class="bento">
     <div class="tile"><span class="n" id="ky-full"></span><h3>全凱莉</h3><p>回頭看成長最快的押法，回撤也非常深。</p></div>
     <div class="tile"><span class="n" id="ky-half"></span><h3>半凱莉</h3><p>只押一半，成長少一點，換來小很多的起伏，也替估錯勝率留餘地。</p></div>
-    <div class="tile"><span class="n">16 萬</span><h3>程式的設定</h3><p id="ky-set"></p></div>
+    <div class="tile"><span class="n">8 萬</span><h3>程式的設定</h3><p id="ky-set"></p></div>
   </div>
   <p class="note" id="ky-note"></p>
   <div class="scroll" style="margin-top:56px"><table id="t-odds"></table></div>
@@ -125,8 +125,8 @@
   <p class="lead">改數字，同樣的 <span id="cx-n"></span> 筆交易會用你的規則重算一次。這裡的一口，是一組賣一買一的價差。</p></div>
   <div class="calc">
     <div class="tile">
-      <div class="fld"><label for="i-unit">每幾萬賣一口</label><div class="num"><input id="i-unit" type="number" inputmode="decimal" min="0.5" max="100" step="0.5" value="16"><span>萬</span></div>
-        <input type="range" id="i-unit-r" min="1" max="30" step="0.5" value="16" aria-label="每幾萬賣一口"></div>
+      <div class="fld"><label for="i-unit">每幾萬賣一口</label><div class="num"><input id="i-unit" type="number" inputmode="decimal" min="0.5" max="100" step="0.5" value="8"><span>萬</span></div>
+        <input type="range" id="i-unit-r" min="1" max="30" step="0.5" value="8" aria-label="每幾萬賣一口"></div>
       <div class="seg" id="i-pre"></div>
       <div class="fld" style="margin-top:14px"><label for="i-cap">起始本金</label><div class="num"><input id="i-cap" type="number" inputmode="decimal" min="1" max="10000" step="1" value="25"><span>萬</span></div></div>
       <div class="fld" style="margin-top:14px"><span style="font-size:16px;font-weight:600" id="cmp-l">賺賠之後，口數要不要跟著變</span><div class="seg" id="i-comp" role="group" aria-labelledby="cmp-l"><button type="button" data-c="1" aria-pressed="true">要，複利</button><button type="button" data-c="0" aria-pressed="false">不要，固定</button></div></div>
@@ -151,7 +151,7 @@
 </div></section>
 
 <section class="sc dark" id="s-dd" style="--h:260vh"><div class="stage wrap">
-  <h2>跌得比較淺，<br>穩穩爬回來。</h2><p class="lead" id="dd-note"></p>
+  <h2>回撤比大盤深。</h2><p class="lead" id="dd-note"></p>
   <div class="legend"><span><i style="background:var(--opt)"></i>Put 價差</span><span><i style="background:var(--base)"></i>加權指數</span></div>
   <div class="chart" id="c-dd" role="img" aria-label="Put 價差與加權指數的回撤曲線"></div>
 </div></section>
@@ -210,11 +210,11 @@ $('#ky-calc').innerHTML = `勝率 <i>p</i> = ${p1(O.p)}，敗率 <i>q</i> = ${p1
 set('#ky-note', `f 是每期拿本金的多少比例去承擔「最大虧損」。每組最多賠 ${num(LOSS)} 元，所以每幾萬一口 = ${num(LOSS)} ÷ f。這條曲線是用同樣 ${O.n} 期算出來的理論值；但 f 估得很不準：把這些交易重新抽樣 1,000 次，有 ${p1(O.f0)} 的結果是 0，也就是根本不該做；另一頭有一成超過 ${p1(O.f90)}。所以不該照最佳值押滿。`);
 set('#ky-full', per(O.f).toFixed(1) + ' 萬'); set('#ky-half', per(O.f / 2).toFixed(1) + ' 萬');
 const KN = LOSS / OPT.unit / O.f;
-set('#ky-set', `每期冒險 ${p1(LOSS / OPT.unit)}，是全凱莉的 ${Math.round(KN * 100)}%。同一個帳戶還在跑 SRF，兩邊都怕大盤跌，所以押得比半凱莉輕。`);
-set('#ky-now', `程式設定每 16 萬一口，押的比例是頂點的 ${Math.round(KN * 100)}%。`);
+set('#ky-set', `每期冒險 ${p1(LOSS / OPT.unit)}，是全凱莉的 ${Math.round(KN * 100)}%。也就是差不多半凱莉。同一個帳戶還在跑 SRF，兩邊都怕大盤跌，實際的風險比這個數字高。`);
+set('#ky-now', `程式設定每 8 萬一口，押的比例是頂點的 ${Math.round(KN * 100)}%。`);
 /* 試算 */
 set('#cx-n', T.length);
-const S = { unit: 16, cap: 25, comp: true };
+const S = { unit: 8, cap: 25, comp: true };
 function sim() {
   let eq = S.cap * 1e4, pk = eq, dd = 0, mx = 0, first = 0, bust = ''; const d = [OPT.start], v = [eq];
   for (const t of T) { const n = Math.max(1, Math.floor((S.comp ? eq : S.cap * 1e4) / (S.unit * 1e4 * (t[3] - t[4]) / 150))); first = first || n; mx = Math.max(mx, n); eq += n * t[8];
@@ -226,14 +226,14 @@ const axis = v => v >= 1e8 ? (v / 1e8).toLocaleString('en-US') + ' 億' : v >= 1
 function paint() {
   const r = sim(), f = LOSS / (S.unit * 1e4), k = f / O.f, ann = r.eq > 0 ? ((r.eq / (S.cap * 1e4)) ** (1 / YRS) - 1) * 100 : -100;
   set('#x-end', money(r.eq)); set('#x-ann', pct(ann)); set('#x-dd', r.dd ? '−' + Math.abs(r.dd * 100).toFixed(1) + '%' : '0%'); set('#x-lots', `${r.first}／${r.mx}`);
-  const lim = k > 2 ? '超過兩倍凱莉，長期反而會變少。' : k > 1.05 ? '押得比凱莉還重，多冒的風險換不到更多成長。' : k > .95 ? '剛好在全凱莉，回撤會很深。' : k > .65 ? '在半凱莉和全凱莉之間。' : k > .4 ? '在半凱莉附近。' : '押得保守，成長慢，起伏也小；程式的設定在這一段。';
+  const lim = k > 2 ? '超過兩倍凱莉，長期反而會變少。' : k > 1.05 ? '押得比凱莉還重，多冒的風險換不到更多成長。' : k > .95 ? '剛好在全凱莉，回撤會很深。' : k > .65 ? '在半凱莉和全凱莉之間。' : k > .4 ? '在半凱莉附近，程式的設定就在這一段。' : '押得保守，成長慢，起伏也小。';
   set('#x-say', r.bust ? `到 ${r.bust} 帳戶就賠光了。每期冒險 ${p1(f)}，是凱莉最佳值的 ${k.toFixed(1)} 倍。` : `每期冒險本金的約 ${p1(f)}，是凱莉最佳值的 ${k.toFixed(1)} 倍。${lim}`);
   const pos = r.v.filter(v => v > 0), lo = Math.min(...pos), hi = Math.max(...pos), pad = Math.max((hi / lo) ** .06, 1.04);
   if (r.d.length > 1) lineChart($('#c-sim'), { d: r.d, log: true, base: 0, min: lo / pad, max: hi * pad, ticks: logTicks(lo / pad, hi * pad), fmt: (v, l) => l ? money(v) : axis(v), s: [{ name: '權益', color: '--opt', v: r.v }] });
   document.querySelectorAll('#i-pre button').forEach(b => b.setAttribute('aria-pressed', Math.abs(b.dataset.u - S.unit) < .01));
   return f;
 }
-$('#i-pre').innerHTML = [[+per(O.f).toFixed(1), '全凱莉'], [+per(O.f / 2).toFixed(1), '半凱莉'], [16, '程式設定'], [30, '更保守']].map(([u, n]) => `<button type="button" data-u="${u}">${n} ${u} 萬</button>`).join('');
+$('#i-pre').innerHTML = [[+per(O.f).toFixed(1), '全凱莉'], [+per(O.f / 2).toFixed(1), '半凱莉'], [8, '程式設定'], [16, '保守']].map(([u, n]) => `<button type="button" data-u="${u}">${n} ${u} 萬</button>`).join('');
 const setUnit = (v, from) => { if (!(v >= .5 && v <= 100)) return; S.unit = v; if (from !== 'n') $('#i-unit').value = v; if (from !== 'r') $('#i-unit-r').value = v; paint(); };
 $('#i-unit').addEventListener('input', e => setUnit(+e.target.value, 'n')); $('#i-unit-r').addEventListener('input', e => setUnit(+e.target.value, 'r'));
 $('#i-unit').addEventListener('change', e => { e.target.value = S.unit; });
@@ -263,10 +263,10 @@ onResize(() => {
   race = lineChart($('#c-race'), { d: E.d, base: 1, log: true, min: .7, max: 8, ticks: [1, 2, 4], fmt: (v, l) => l ? wan(v * OPT.eq0) : v * OPT.eq0 / 1e4 + ' 萬',
     s: [{ name: '加權指數', color: '--base', v: E.tw }, { name: '不看濾網', color: '--alt', v: E.nf, dash: true }, { name: 'Put 價差', color: '--opt', v: E.opt }] }); lastK = -1;
   pay = payoff($('#c-pay'), 150, OPT.floor);
-  ky = kellyCurve($('#c-kelly'), { r: R, perYear: PY, marks: [{ f: LOSS / OPT.unit, name: '程式 16 萬', color: '--opt', big: true, dx: -10, anchor: 'end' }, { f: O.f, name: `全凱莉 ${per(O.f).toFixed(1)} 萬`, color: '--srf', dx: 4, anchor: 'start' }] });
+  ky = kellyCurve($('#c-kelly'), { r: R, perYear: PY, marks: [{ f: LOSS / OPT.unit, name: '程式 8 萬', color: '--opt', big: true, dx: -10, anchor: 'end' }, { f: O.f, name: `全凱莉 ${per(O.f).toFixed(1)} 萬`, color: '--srf', dx: 4, anchor: 'start' }] });
   paint();
   yb = yearBars($('#c-yr'), { y: OPT.yr.y, s: [{ name: 'Put 價差', color: '--opt', v: OPT.yr.opt }, { name: '加權指數', color: '--base', v: OPT.yr.tw }] });
-  dd = lineChart($('#c-dd'), { d: E.d, base: 0, min: -40, max: 0, ticks: [0, -10, -20, -30], fmt: v => v ? '−' + Math.abs(v) + '%' : '0%', s: [{ name: '加權指數', color: '--base', v: OPT.dd.tw, label: false }, { name: 'Put 價差', color: '--opt', v: OPT.dd.opt, fill: true, label: false }] });
+  dd = lineChart($('#c-dd'), { d: E.d, base: 0, min: -50, max: 0, ticks: [0, -10, -20, -30, -40], fmt: v => v ? '−' + Math.abs(v) + '%' : '0%', s: [{ name: '加權指數', color: '--base', v: OPT.dd.tw, label: false }, { name: 'Put 價差', color: '--opt', v: OPT.dd.opt, fill: true, label: false }] });
 });
 </script>
 </body>
