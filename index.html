@@ -7,7 +7,7 @@
 <meta name="description" content="SRF 無限轉倉網格與選擇權 Put 價差，兩個全自動台股策略的規則與回測。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
@@ -17,38 +17,42 @@
 </div></header>
 <main>
 
-<section><div class="wrap">
-  <h1>兩個全自動的<br>台股策略</h1>
-  <p class="lead" style="margin-top:20px">一個用小型 0050 期貨長期抱著大盤、回檔加碼；一個在每次選擇權結算後賣一次 Put 價差。規則、回測和它們會怎麼虧錢，都寫在各自的頁面。</p>
-  <div class="cards">
-    <a class="card" href="srf.html" style="--c:var(--srf-t)">
-      <h2>SRF 無限轉倉網格</h2>
-      <p>長期持有小型 0050 期貨並每月轉倉，跌的時候分層買、漲回來分層賣，用槓桿上限管風險。</p>
-      <div class="chart" id="m-srf" aria-hidden="true"></div>
-      <dl><div><dt>年化報酬</dt><dd>49.5%</dd></div><div><dt>最大回撤</dt><dd>−58.2%</dd></div><div><dt>回測期間</dt><dd>2014～2026</dd></div></dl>
-      <span class="go">看 SRF 策略 →</span>
-    </a>
-    <a class="card" href="option.html" style="--c:var(--opt-t)">
-      <h2>選擇權 Put 價差</h2>
-      <p>大盤日線偏多時，賣價平 Put、買低一檔 Put，抱到結算。每期最多賠多少，賣出時就知道。</p>
-      <div class="chart" id="m-opt" aria-hidden="true"></div>
-      <dl><div><dt>年化報酬</dt><dd id="o-ann"></dd></div><div><dt>最大回撤</dt><dd id="o-mdd"></dd></div><div><dt>回測期間</dt><dd>2012～2026</dd></div></dl>
-      <span class="go">看選擇權策略 →</span>
-    </a>
+<section class="sc hero" id="s-hero" style="--h:220vh"><div class="stage wrap">
+  <div class="stack fill">
+    <h1 data-a="0,.5">兩個策略。<br>都交給程式。</h1>
+    <div class="say" data-a=".5"><h2>一個抱著大盤。<br>一個收權利金。</h2><p>規則、回測，還有它們會怎麼虧錢，都寫在裡面。</p></div>
   </div>
-  <p class="note">卡片上的小圖各用自己的刻度，要比高低請看下面同一張圖。</p>
+  <p class="cue" data-a="0,.2">往下滑</p>
 </div></section>
 
-<section><div class="wrap">
-  <h2>同一天起跑，變成幾倍</h2>
-  <p class="lead" id="cmp-lead"></p>
-  <div class="legend" style="margin-top:18px"><span><i style="background:var(--srf)"></i>SRF 網格</span><span><i style="background:var(--opt)"></i>Put 價差</span><span><i style="background:var(--base)"></i>0050 含息</span></div>
-  <div class="chart" id="c-cmp" role="img" aria-label="2014 年 10 月起 SRF、Put 價差與 0050 含息的權益曲線，對數刻度"></div>
+<section class="sc dark" id="s-srf" style="--h:260vh"><div class="stage wrap">
+  <h2>SRF 無限轉倉網格</h2>
+  <p class="lead">長期持有小型 0050 期貨並每月轉倉，跌的時候分層買、漲回來分層賣，用槓桿上限管風險。</p>
+  <div class="chart" id="m-srf" aria-hidden="true"></div>
+  <div class="kpis three" data-a=".5"><div><b>49.5%</b><span>年化報酬</span></div><div><b>−58.2%</b><span>最大回撤</span></div><div><b>2014</b><span>回測起點</span></div></div>
+  <p data-a=".62"><a class="go" href="srf.html">看 SRF 策略 ›</a></p>
+</div></section>
+
+<section class="sc alt" id="s-opt" style="--h:260vh"><div class="stage wrap">
+  <h2>選擇權 Put 價差</h2>
+  <p class="lead">大盤日線偏多時，賣價平 Put、買低一檔 Put，抱到結算。每期最多賠多少，賣出時就知道。</p>
+  <div class="chart" id="m-opt" aria-hidden="true"></div>
+  <div class="kpis three" data-a=".5"><div><b id="o-ann"></b><span>年化報酬</span></div><div><b id="o-mdd"></b><span>最大回撤</span></div><div><b>2012</b><span>回測起點</span></div></div>
+  <p data-a=".62"><a class="go" href="option.html">看選擇權策略 ›</a></p>
+</div></section>
+
+<section class="sc dark" id="s-cmp" style="--h:380vh"><div class="stage wrap">
+  <h2>同一天起跑，變成幾倍。</h2>
+  <div class="race"><div class="yr" id="c-yr"></div><dl>
+    <div><dt><i style="background:var(--srf)"></i>SRF 網格</dt><dd id="v-srf"></dd></div>
+    <div><dt><i style="background:var(--base)"></i>0050 含息</dt><dd id="v-s50"></dd></div>
+    <div><dt><i style="background:var(--opt)"></i>Put 價差</dt><dd id="v-opt"></dd></div></dl></div>
+  <div class="chart" id="c-cmp" role="img" aria-label="2014 年 10 月起 SRF、Put 價差與 0050 含息的權益倍數，對數刻度：最後分別是 120 倍、2.9 倍與 9.8 倍"></div>
   <p class="note">對數刻度，2014-10-31 = 1 倍，到 2026-09-24。SRF 用 25 萬、Put 價差用 20 萬起跑，都隨權益調整口數。SRF 未含轉倉成本，而且口數隨權益放大到實際流動性做不到的程度，只能看規則之間的相對差別。</p>
 </div></section>
 
 <section><div class="wrap">
-  <h2>差在哪裡</h2>
+  <div class="head"><h2>差在哪裡</h2></div>
   <div class="scroll"><table>
     <thead><tr><th scope="col"></th><th scope="col">SRF 網格</th><th scope="col">Put 價差</th></tr></thead>
     <tbody>
@@ -68,13 +72,15 @@
 <script src="data/option.js"></script>
 <script src="assets/charts.js"></script>
 <script>
-const C = OPT.cmp, M = OPT.stats[0], n = C.d.length - 1;
+const C = OPT.cmp, M = OPT.stats[0], times = v => v.toFixed(v < 100 ? 1 : 0) + ' 倍';
 $('#o-ann').textContent = M['年化%'] + '%'; $('#o-mdd').textContent = '−' + Math.abs(M['最大回撤%']) + '%';
-$('#cmp-lead').textContent = `從 SRF 回測的起點開始，SRF 變成 ${C.srf[n].toFixed(0)} 倍，0050 含息 ${C.s50[n].toFixed(1)} 倍，Put 價差 ${C.opt[n].toFixed(1)} 倍。`;
+let a, b, c;
+SC['s-srf'] = p => a(Math.max(.02, seg(p, 0, .7))); SC['s-opt'] = p => b(Math.max(.02, seg(p, 0, .7)));
+SC['s-cmp'] = p => { const k = c(Math.max(.02, seg(p, 0, .92))), d = C.d[k]; $('#c-yr').textContent = `${d.slice(0, 4)} 年 ${+d.slice(5, 7)} 月`; for (const q of ['srf', 's50', 'opt']) $('#v-' + q).textContent = times(C[q][k]); };
 onResize(() => {
-  lineChart($('#m-srf'), { d: C.d, mini: true, log: true, base: Math.min(...C.srf), s: [{ color: '--srf', v: C.srf, fill: true }] });
-  lineChart($('#m-opt'), { d: OPT.eq.d, mini: true, log: true, base: Math.min(...OPT.eq.opt), s: [{ color: '--opt', v: OPT.eq.opt, fill: true }] });
-  lineChart($('#c-cmp'), { d: C.d, base: 1, log: true, min: .6, max: 150, ticks: [1, 4, 10, 40, 100], fmt: (v, l) => (l ? v.toFixed(v < 100 ? 1 : 0) : v) + ' 倍',
+  a = lineChart($('#m-srf'), { d: C.d, mini: true, log: true, base: Math.min(...C.srf), s: [{ color: '--srf', v: C.srf, fill: true }] });
+  b = lineChart($('#m-opt'), { d: OPT.eq.d, mini: true, log: true, base: Math.min(...OPT.eq.opt), s: [{ color: '--opt', v: OPT.eq.opt, fill: true }] });
+  c = lineChart($('#c-cmp'), { d: C.d, base: 1, log: true, min: .6, max: 150, ticks: [1, 4, 10, 40, 100], fmt: (v, l) => l ? times(v) : v + ' 倍',
     s: [{ name: '0050 含息', color: '--base', v: C.s50 }, { name: 'Put 價差', color: '--opt', v: C.opt }, { name: 'SRF 網格', color: '--srf', v: C.srf }] });
 });
 </script>
