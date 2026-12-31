@@ -76,7 +76,7 @@
     <div class="yr" id="r-yr"></div>
     <dl>
       <div><dt><i style="background:var(--opt)"></i>Put 價差</dt><dd id="r-opt"></dd></div>
-      <div><dt><i style="background:var(--crit)"></i>不看濾網</dt><dd id="r-nf"></dd></div>
+      <div><dt><i style="background:var(--alt)"></i>不看濾網</dt><dd id="r-nf"></dd></div>
       <div><dt><i style="background:var(--base)"></i>加權指數</dt><dd id="r-tw"></dd></div>
     </dl>
   </div>
@@ -260,7 +260,7 @@ SC['s-yr'] = p => yb(seg(p, .04, .85));
 SC['s-dd'] = p => dd(Math.max(.02, seg(p, .04, .88)));
 onResize(() => {
   race = lineChart($('#c-race'), { d: E.d, base: 1, log: true, min: .7, max: 8, ticks: [1, 2, 4], fmt: (v, l) => l ? wan(v * OPT.eq0) : v * OPT.eq0 / 1e4 + ' 萬',
-    s: [{ name: '加權指數', color: '--base', v: E.tw }, { name: '不看濾網', color: '--crit', v: E.nf, dash: true }, { name: 'Put 價差', color: '--opt', v: E.opt }] }); lastK = -1;
+    s: [{ name: '加權指數', color: '--base', v: E.tw }, { name: '不看濾網', color: '--alt', v: E.nf, dash: true }, { name: 'Put 價差', color: '--opt', v: E.opt }] }); lastK = -1;
   pay = payoff($('#c-pay'), 150, 65);
   ky = kellyCurve($('#c-kelly'), { r: R, perYear: PY, marks: [{ f: LOSS / OPT.unit, name: '程式 8 萬', color: '--opt', big: true, dx: -12, anchor: 'end' }, { f: O.f, name: `全凱莉 ${per(O.f).toFixed(1)} 萬`, color: '--srf', dx: 4, anchor: 'start' }] });
   paint();
