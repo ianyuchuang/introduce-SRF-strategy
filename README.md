@@ -14,5 +14,5 @@
 
 - `index.html`：入口網，連到兩個策略並比較 2014-10-31 起的權益。
 - `option.html`：選擇權 Put 價差策略介紹與 2012-11-21（週選上市）起的回測。
-- `assets/`：這兩頁共用的樣式與圖表；`data/option.js`：回測資料，由 `python tools\gen_option.py <web.json>` 產生
-  （web.json 由 Option 專案 `trading\longrun.py --json` 輸出；SRF 與 0050 的權益取自 `srf.html` 的 `const DATA`）。
+- `assets/`：這兩頁共用的樣式與圖表；`data/option.js`：回測資料，由 `python tools\gen_option.py <Option 專案的 trading\cache\history>` 產生
+  （讀 `longrun.py --json` 的 web.json 與 `longrun_srf.py --json` 的 srf.json；兩支都在 Option 專案的 `trading\`）。

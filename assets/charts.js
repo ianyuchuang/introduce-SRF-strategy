@@ -93,7 +93,7 @@ function payoff(box, width, credit) {
 /* 凱莉曲線：x = 每期冒險的本金比例，y = 換算的年化成長。o = {r:每期損益÷最大虧損[], perYear, marks:[{f,name,color,big}]}；回傳成長函式 */
 const growth = (r, f, perYear) => (Math.exp(r.reduce((a, v) => a + Math.log(Math.max(1 + f * v, 1e-9)), 0) / r.length * perYear) - 1) * 100;
 function kellyCurve(box, o) {
-  const [s, w, h] = svg(box), m = { l: 54, r: 16, t: 40, b: 46 }, X = .2, P = [];
+  const [s, w, h] = svg(box), m = { l: 54, r: 16, t: 40, b: 46 }, X = .25, P = [];
   for (let f = 0; f <= X + 1e-9; f += .001) P.push([f, growth(o.r, f, o.perYear)]);
   const hi = Math.ceil(Math.max(...P.map(p => p[1])) / 5) * 5, lo = -10, x = f => m.l + f / X * (w - m.l - m.r), y = v => m.t + (hi - v) / (hi - lo) * (h - m.t - m.b);
   for (let v = lo; v <= hi; v += 5) { el('line', { x1: m.l, x2: w - m.r, y1: y(v), y2: y(v), class: v ? 'gl' : 'ax' }, s); el('text', { x: m.l - 8, y: y(v) + 4, 'text-anchor': 'end' }, s, v + '%'); }

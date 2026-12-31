@@ -41,14 +41,21 @@
   <p data-a=".62"><a class="go" href="option.html">看選擇權策略 ›</a></p>
 </div></section>
 
-<section class="sc dark" id="s-cmp" style="--h:380vh"><div class="stage wrap">
-  <h2>同一天起跑，變成幾倍。</h2>
+<section class="sc dark" id="s-cmp" style="--h:420vh"><div class="stage wrap">
+  <h2>放在同一個帳戶呢？</h2>
   <div class="race"><div class="yr" id="c-yr"></div><dl>
-    <div><dt><i style="background:var(--srf)"></i>SRF 網格</dt><dd id="v-srf"></dd></div>
+    <div><dt><i style="background:var(--low)"></i>SRF＋Put</dt><dd id="v-mix"></dd></div>
+    <div><dt><i style="background:var(--srf)"></i>只有 SRF</dt><dd id="v-srf"></dd></div>
     <div><dt><i style="background:var(--base)"></i>0050 含息</dt><dd id="v-s50"></dd></div>
-    <div><dt><i style="background:var(--opt)"></i>Put 價差</dt><dd id="v-opt"></dd></div></dl></div>
-  <div class="chart" id="c-cmp" role="img" aria-label="2014 年 10 月起 SRF、Put 價差與 0050 含息的權益倍數，對數刻度：最後分別是 120 倍、2.9 倍與 9.8 倍"></div>
-  <p class="note">對數刻度，2014-10-31 = 1 倍，到 2026-09-24。SRF 用 25 萬、Put 價差用 20 萬起跑，都隨權益調整口數。SRF 未含轉倉成本，而且口數隨權益放大到實際流動性做不到的程度，只能看規則之間的相對差別。</p>
+    <div><dt><i style="background:var(--opt)"></i>只有 Put 價差</dt><dd id="v-opt"></dd></div></dl></div>
+  <div class="chart" id="c-cmp" role="img" aria-label="2014 年 10 月起，SRF 加 Put 價差、只有 SRF、0050 含息、只有 Put 價差的權益倍數，對數刻度；最後的數字見下方表格"></div>
+  <p class="note" id="cmp-note"></p>
+</div></section>
+
+<section class="dark" style="padding-top:0"><div class="wrap">
+  <div class="head"><h2>報酬高一點，<br>回撤也深一點。</h2><p class="lead" id="mix-lead"></p></div>
+  <div class="scroll"><table id="t-mix"></table></div>
+  <p class="note">兩個策略共用同一筆權益，每天的賺賠一起影響兩邊的口數。Put 價差每 16 萬一口、權利金下限 58 點。這裡的 SRF 用現行的 4.45 倍，算到 2026 年底；SRF 介紹頁用 4.6 倍、算到 9 月，所以數字不同。SRF 未含轉倉成本，而且後期口數大到實際市場接不下，只能看規則之間的相對差別。</p>
 </div></section>
 
 <section><div class="wrap">
@@ -74,14 +81,18 @@
 <script>
 const C = OPT.cmp, M = OPT.stats[0], times = v => v.toFixed(v < 100 ? 1 : 0) + ' 倍';
 $('#o-ann').textContent = M['年化%'] + '%'; $('#o-mdd').textContent = '−' + Math.abs(M['最大回撤%']) + '%';
+const Q = n => C.stats.find(r => r['組合'] === n), S1 = Q('SRF'), MX = Q('SRF＋Put'), S5 = Q('SRF 倍數 5'), mdd = r => '−' + Math.abs(r['最大回撤%']) + '%';
+$('#cmp-note').textContent = `對數刻度，${C.d[0]} = 1 倍，到 ${C.asof}。`;
+$('#mix-lead').textContent = `在 SRF 上加 Put 價差，年化從 ${S1['年化%']}% 變 ${MX['年化%']}%，最大回撤從 ${mdd(S1)} 變 ${mdd(MX)}。兩邊都怕大盤跌，月報酬的相關係數是 ${C.corr}，所以分散風險的效果有限；多出來的報酬，也集中在 2019 和 2025 兩年。`;
+$('#t-mix').innerHTML = '<thead><tr>' + ['', '變成幾倍', '年化', '最大回撤', '年化波動', '夏普值'].map(t => `<th scope="col">${t}</th>`).join('') + '</tr></thead><tbody>' + [['SRF＋Put 價差', MX], ['只有 SRF', S1], ['對照：只把 SRF 加到 5 倍', S5], ['只有 Put 價差', Q('Put 價差')], ['0050 含息', Q('0050 含息')]].map(([n, r], i) => `<tr${i ? '' : ' class="main"'}><td>${n}</td><td>${r['倍數'].toFixed(1)} 倍</td><td>${r['年化%']}%</td><td>${mdd(r)}</td><td>${r['年化波動%'].toFixed(1)}%</td><td>${r['夏普'].toFixed(2)}</td></tr>`).join('') + '</tbody>';
 let a, b, c;
 SC['s-srf'] = p => a(Math.max(.02, seg(p, 0, .7))); SC['s-opt'] = p => b(Math.max(.02, seg(p, 0, .7)));
-SC['s-cmp'] = p => { const k = c(Math.max(.02, seg(p, 0, .92))), d = C.d[k]; $('#c-yr').textContent = `${d.slice(0, 4)} 年 ${+d.slice(5, 7)} 月`; for (const q of ['srf', 's50', 'opt']) $('#v-' + q).textContent = times(C[q][k]); };
+SC['s-cmp'] = p => { const k = c(Math.max(.02, seg(p, 0, .92))), d = C.d[k]; $('#c-yr').textContent = `${d.slice(0, 4)} 年 ${+d.slice(5, 7)} 月`; for (const q of ['mix', 'srf', 's50', 'opt']) $('#v-' + q).textContent = times(C[q][k]); };
 onResize(() => {
   a = lineChart($('#m-srf'), { d: C.d, mini: true, log: true, base: Math.min(...C.srf), s: [{ color: '--srf', v: C.srf, fill: true }] });
   b = lineChart($('#m-opt'), { d: OPT.eq.d, mini: true, log: true, base: Math.min(...OPT.eq.opt), s: [{ color: '--opt', v: OPT.eq.opt, fill: true }] });
   c = lineChart($('#c-cmp'), { d: C.d, base: 1, log: true, min: .6, max: 150, ticks: [1, 4, 10, 40, 100], fmt: (v, l) => l ? times(v) : v + ' 倍',
-    s: [{ name: '0050 含息', color: '--base', v: C.s50 }, { name: 'Put 價差', color: '--opt', v: C.opt }, { name: 'SRF 網格', color: '--srf', v: C.srf }] });
+    s: [{ name: '0050 含息', color: '--base', v: C.s50 }, { name: '只有 Put 價差', color: '--opt', v: C.opt }, { name: '只有 SRF', color: '--srf', v: C.srf }, { name: 'SRF＋Put', color: '--low', v: C.mix }] });
 });
 </script>
 </body>
