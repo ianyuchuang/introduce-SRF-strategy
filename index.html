@@ -40,11 +40,11 @@
 </div></section>
 
 <section><div class="wrap">
-  <h2>同一天、同樣 25 萬</h2>
+  <h2>同一天起跑，變成幾倍</h2>
   <p class="lead" id="cmp-lead"></p>
   <div class="legend" style="margin-top:18px"><span><i style="background:var(--srf)"></i>SRF 網格</span><span><i style="background:var(--opt)"></i>Put 價差</span><span><i style="background:var(--base)"></i>0050 含息</span></div>
   <div class="chart" id="c-cmp" role="img" aria-label="2014 年 10 月起 SRF、Put 價差與 0050 含息的權益曲線，對數刻度"></div>
-  <p class="note">對數刻度，2014-10-31～2026-09-24。SRF 未含轉倉成本，而且口數隨權益放大到實際流動性做不到的程度，只能看規則之間的相對差別。</p>
+  <p class="note">對數刻度，2014-10-31 = 1 倍，到 2026-09-24。SRF 用 25 萬、Put 價差用 20 萬起跑，都隨權益調整口數。SRF 未含轉倉成本，而且口數隨權益放大到實際流動性做不到的程度，只能看規則之間的相對差別。</p>
 </div></section>
 
 <section><div class="wrap">
@@ -70,11 +70,11 @@
 <script>
 const C = OPT.cmp, M = OPT.stats[0], n = C.d.length - 1;
 $('#o-ann').textContent = M['年化%'] + '%'; $('#o-mdd').textContent = '−' + Math.abs(M['最大回撤%']) + '%';
-$('#cmp-lead').textContent = `從 SRF 回測的起點開始，SRF 變成 ${wan(C.srf[n] * 25e4)}，0050 含息 ${wan(C.s50[n] * 25e4)}，Put 價差 ${wan(C.opt[n] * 25e4)}。`;
+$('#cmp-lead').textContent = `從 SRF 回測的起點開始，SRF 變成 ${C.srf[n].toFixed(0)} 倍，0050 含息 ${C.s50[n].toFixed(1)} 倍，Put 價差 ${C.opt[n].toFixed(1)} 倍。`;
 onResize(() => {
   lineChart($('#m-srf'), { d: C.d, mini: true, log: true, base: Math.min(...C.srf), s: [{ color: '--srf', v: C.srf, fill: true }] });
   lineChart($('#m-opt'), { d: OPT.eq.d, mini: true, log: true, base: Math.min(...OPT.eq.opt), s: [{ color: '--opt', v: OPT.eq.opt, fill: true }] });
-  lineChart($('#c-cmp'), { d: C.d, base: 1, log: true, min: .6, max: 150, ticks: [1, 4, 10, 40, 100], fmt: (v, l) => l ? wan(v * 25e4) : (v * 25).toLocaleString('en-US') + ' 萬',
+  lineChart($('#c-cmp'), { d: C.d, base: 1, log: true, min: .6, max: 150, ticks: [1, 4, 10, 40, 100], fmt: (v, l) => (l ? v.toFixed(v < 100 ? 1 : 0) : v) + ' 倍',
     s: [{ name: '0050 含息', color: '--base', v: C.s50 }, { name: 'Put 價差', color: '--opt', v: C.opt }, { name: 'SRF 網格', color: '--srf', v: C.srf }] });
 });
 </script>
