@@ -47,16 +47,17 @@
   <p class="note">賣價平 Put、買低 150 點的 Put，淨收 65 點為例。1 點 50 元，一組保證金 7,500 元，未計手續費與稅。</p>
 </div></section>
 
-<section class="sc" id="s-why" style="--h:760vh"><div class="stage wrap">
+<section class="sc" id="s-why" style="--h:880vh"><div class="stage wrap">
   <div class="stack fill">
-    <div class="say" data-a="0,0.167"><h2>為什麼這樣做</h2><p>這個策略是一路刪出來的。試過的訊號、停利、停損，沒有一樣穩定勝過最簡單的做法。</p></div>
-    <div class="say" data-a="0.167,0.333"><h2>訊號沒有用，<br>就不用。</h2><p>最早想跟著選擇權大單的方向進出。回測發現大單預測不了後面的漲跌，獲利幾乎都來自「賣了 Put 價差，抱到結算」那幾筆。同一段樣本裡，每期固定賣還贏過看訊號的版本。</p></div>
-    <div class="say" data-a="0.333,0.5"><span class="n" id="w-up"></span><h2 style="font-size:clamp(28px,min(4.4vw,7vh),56px);margin-top:12px">結算到結算，漲多跌少</h2><p id="w-up-t"></p></div>
-    <div class="say" data-a="0.5,0.667"><h2>用價差，<br>不裸賣。</h2><p>裸賣 Put 遇到急殺，虧損沒有底。多買一檔更低的 Put，少收一點權利金，換到固定的最大虧損。</p></div>
-    <div class="say" data-a="0.667,0.833"><h2>偏多才賣。</h2><p id="w-flt"></p></div>
-    <div class="say" data-a="0.833"><h2>抱到結算。</h2><p>試過幾種停利和停損，沒有一種穩定變好。最大虧損已經由價差鎖住，中途出場只是多付一次買賣價差。</p></div>
+    <div class="say" data-a="0,0.143"><h2>為什麼這樣做</h2><p>這個策略是一路刪出來的。試過的訊號、停利、停損，沒有一樣穩定勝過最簡單的做法。</p></div>
+    <div class="say" data-a="0.143,0.286"><h2>訊號沒有用，<br>就不用。</h2><p>最早想跟著選擇權大單的方向進出。回測發現大單預測不了後面的漲跌，獲利幾乎都來自「賣了 Put 價差，抱到結算」那幾筆。同一段樣本裡，每期固定賣還贏過看訊號的版本。</p></div>
+    <div class="say" data-a="0.286,0.429"><span class="n" id="w-up"></span><h2 style="font-size:clamp(28px,min(4.4vw,7vh),56px);margin-top:12px">結算到結算，漲多跌少</h2><p id="w-up-t"></p></div>
+    <div class="say" data-a="0.429,0.571"><h2>用價差，<br>不裸賣。</h2><p>裸賣 Put 遇到急殺，虧損沒有底。多買一檔更低的 Put，少收一點權利金，換到固定的最大虧損。</p></div>
+    <div class="say" data-a="0.571,0.714"><h2>偏多才賣。</h2><p id="w-flt"></p></div>
+    <div class="say" data-a="0.714,0.857"><h2>收得夠多，<br>才賣。</h2><p>150 點的價差收 65 點，權利金占寬度 43%；改用 200 點收 80 點只占 40%，勝率差不多，賺賠比較差。所以選 150 點，收不到 65 就不賣。</p></div>
+    <div class="say" data-a="0.857"><h2>抱到結算。</h2><p>試過幾種停利和停損，沒有一種穩定變好。最大虧損已經由價差鎖住，中途出場只是多付一次買賣價差。</p></div>
   </div>
-  <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </div></section>
 
 <section class="sc dark" id="s-how" style="--h:520vh"><div class="stage wrap">
@@ -98,7 +99,7 @@
     <div data-a=".2,.44"><p class="formula"><i>f</i> = <i>p</i> ÷ <i>L</i> − <i>q</i> ÷ <i>W</i><small id="ky-calc"></small></p></div>
     <div data-a=".44" style="height:100%;display:flex;flex-direction:column;gap:14px;min-height:0">
       <div class="race"><div class="yr" id="ky-u"></div><dl><div><dt>每期冒險</dt><dd id="ky-f"></dd></div><div><dt>換算年化</dt><dd id="ky-g"></dd></div></dl></div>
-      <div class="chart" id="c-kelly" role="img" aria-label="每期冒險比例與換算年化成長的關係：在 10.1% 最高，接近 20% 時歸零"></div>
+      <div class="chart" id="c-kelly" role="img" aria-label="每期冒險比例與換算年化成長的關係：先升後降，押過頭會變成負的"></div>
       <div class="stack cap">
         <p data-a=".5,.64">押太小，賺得慢。</p>
         <p data-a=".64,.8"><b id="ky-now"></b></p>
@@ -159,7 +160,7 @@
   <div class="head"><h2>換個假設，結果差很多。</h2>
   <p class="lead">每期的優勢很薄，成交價差一點、規則改一條，結果就不同。</p></div>
   <div class="scroll"><table id="t-case"></table></div>
-  <p class="note">滑價以當天價平附近報價的買賣價差為單位：主要情境扣半個，加倍情境扣一個。程式沒賣成時會整天每 5 分鐘重試；「每天只在收盤試一次」少賣了 125 期，差距就這麼大。「不設權利金下限」是回頭看才知道比較好，程式沒有這樣做。</p>
+  <p class="note">滑價以當天價平附近報價的買賣價差為單位：主要情境扣半個，加倍情境扣一個。程式沒賣成時會整天每 5 分鐘重試；「每天只在收盤試一次」少賣了 168 期，結果就變成虧損。「合理價到下限就成交」幾乎不付滑價，實際上做不到。「不設權利金下限」是回頭看才知道比較好，程式沒有這樣做。</p>
   <div class="scroll"><table id="t-era"></table></div>
   <p class="note">每單位保證金損益 = 每期損益 ÷ 那一組的保證金。</p>
   <details><summary>逐年數字</summary><div class="scroll"><table id="t-yr"></table></div></details>
@@ -171,8 +172,8 @@
     <div><h3>成交價是估的</h3><p>期交所的日資料只有收盤前最後一筆報價，單一履約價常常寬到不能用。這裡用當天各檔合理的報價擬合出價差的合理價，再扣滑價；盤中和夜盤的價格用台指期 5 分 K 的漲跌推算。</p></div>
     <div><h3>早期的寬度比較小</h3><p>150 點是照 4.2 萬點的指數訂的。指數較低時照比例縮小，但履約價最少隔一檔，2023 年以前大多只能做 50 點。權利金下限與每組資金跟著換算。</p></div>
     <div><h3>規則是後來才定的</h3><p>寬度、權利金下限、濾網與每組資金，都是 2026 年看過歷史資料後決定的，回測涵蓋的正是那段歷史。</p></div>
-    <div><h3>從週選上市開始</h3><p>2012 年 11 月以前只有月選，一年 12 期，和現在的做法不同，沒有畫進來。同一套規則在 2002 到 2012 年大約打平，20 萬剩 19.4 萬。</p></div>
-    <div><h3>和逐筆回測比較</h3><p>2026 年 7 月底到 11 月初有逐筆資料，兩種算法賣的都是 18 期；日資料版賺得比較少，偏保守。</p></div>
+    <div><h3>從週選上市開始</h3><p>2012 年 11 月以前只有月選，一年 12 期，和現在的做法不同，沒有畫進來。同一套規則在 2002 到 2012 年，20 萬只變成 23.3 萬。</p></div>
+    <div><h3>和逐筆回測比較</h3><p>2026 年 7 月底到 11 月初有逐筆資料，逐筆賣了 18 期，日資料版扣掉滑價後只賣到 14 期，賺得也比較少，偏保守。</p></div>
     <div><h3>費率用現在的</h3><p>手續費每口 15 元與現行交易稅率套用到整段期間，沒有照各年代的實際費率調整。</p></div>
   </div>
   <details><summary id="tr-sum"></summary><div class="scroll"><table id="t-tr"></table></div></details>
@@ -206,10 +207,11 @@ tb('#t-odds', ['', '期數', '勝率', '平均賺', '平均賠', '損益兩平�
 /* 凱莉 */
 const T = OPT.trades, LOSS = 4250, R = T.map(t => t[8] / ((t[3] - t[4] - t[5]) * 50)), YRS = (new Date(OPT.asof) - new Date(OPT.start)) / 864e5 / 365.25, PY = T.length / YRS, per = f => LOSS / f / 1e4;
 $('#ky-calc').innerHTML = `勝率 <i>p</i> = ${p1(O.p)}，敗率 <i>q</i> = ${p1(1 - O.p)}，平均賺 <i>W</i> = ${O.W.toFixed(3)}，平均賠 <i>L</i> = ${O.L.toFixed(3)}<br>得到 <i>f</i> = ${p1(O.f_simple)}。改用每一期的實際損益去算，是 ${p1(O.f)}。`;
-set('#ky-note', `f 是每期拿本金的多少比例去承擔「最大虧損」。每組最多賠 4,250 元，所以每幾萬一口 = 4,250 ÷ f。這條曲線是用同樣 ${O.n} 期算出來的理論值；從這些交易重新抽樣，最佳 f 有八成落在 ${p1(O.f10)}～${p1(O.f90)}，也就是每 ${per(O.f90).toFixed(1)}～${per(O.f10).toFixed(1)} 萬一口，範圍很寬，所以不該照最佳值押滿。`);
+set('#ky-note', `f 是每期拿本金的多少比例去承擔「最大虧損」。每組最多賠 4,250 元，所以每幾萬一口 = 4,250 ÷ f。這條曲線是用同樣 ${O.n} 期算出來的理論值；但 f 估得很不準：把這些交易重新抽樣 1,000 次，有 ${p1(O.f0)} 的結果是 0，也就是根本不該做；另一頭有一成超過 ${p1(O.f90)}。所以不該照最佳值押滿。`);
 set('#ky-full', per(O.f).toFixed(1) + ' 萬'); set('#ky-half', per(O.f / 2).toFixed(1) + ' 萬');
-set('#ky-set', `每期冒險 ${p1(LOSS / OPT.unit)}，大約是半凱莉。`);
-set('#ky-now', `程式設定每 8 萬一口，大約押在頂點的一半。`);
+const KN = LOSS / OPT.unit / O.f;
+set('#ky-set', `每期冒險 ${p1(LOSS / OPT.unit)}，是全凱莉的 ${Math.round(KN * 100)}%。當初用另一個只看結算價的模型估計，8 萬比半凱莉還保守；換成這份扣了滑價的回測，就沒那麼寬鬆了。`);
+set('#ky-now', `程式設定每 8 萬一口，押的比例是頂點的 ${Math.round(KN * 100)}%。`);
 /* 試算 */
 set('#cx-n', T.length);
 const S = { unit: 8, cap: 20, comp: true };
@@ -224,14 +226,14 @@ const axis = v => v >= 1e8 ? (v / 1e8).toLocaleString('en-US') + ' 億' : v >= 1
 function paint() {
   const r = sim(), f = LOSS / (S.unit * 1e4), k = f / O.f, ann = r.eq > 0 ? ((r.eq / (S.cap * 1e4)) ** (1 / YRS) - 1) * 100 : -100;
   set('#x-end', money(r.eq)); set('#x-ann', pct(ann)); set('#x-dd', r.dd ? '−' + Math.abs(r.dd * 100).toFixed(1) + '%' : '0%'); set('#x-lots', `${r.first}／${r.mx}`);
-  const lim = k > 2 ? '超過兩倍凱莉，長期反而會變少。' : k > 1.05 ? '押得比凱莉還重，多冒的風險換不到更多成長。' : k > .95 ? '剛好在全凱莉，回撤會很深。' : k > .4 ? '在半凱莉附近，和程式的設定同一個區間。' : '押得很保守，成長慢，起伏也小。';
+  const lim = k > 2 ? '超過兩倍凱莉，長期反而會變少。' : k > 1.05 ? '押得比凱莉還重，多冒的風險換不到更多成長。' : k > .95 ? '剛好在全凱莉，回撤會很深。' : k > .65 ? '在半凱莉和全凱莉之間，程式的設定就在這一段。' : k > .4 ? '在半凱莉附近。' : '押得很保守，成長慢，起伏也小。';
   set('#x-say', r.bust ? `到 ${r.bust} 帳戶就賠光了。每期冒險 ${p1(f)}，是凱莉最佳值的 ${k.toFixed(1)} 倍。` : r.mx < 1 ? '本金不夠賣一口，一筆都沒有做。' : `每期冒險本金的約 ${p1(f)}，是凱莉最佳值的 ${k.toFixed(1)} 倍。${lim}${r.skip ? `有 ${r.skip} 期資金不夠賣一口。` : ''}`);
   const pos = r.v.filter(v => v > 0), lo = Math.min(...pos), hi = Math.max(...pos), pad = Math.max((hi / lo) ** .06, 1.04);
   if (r.d.length > 1) lineChart($('#c-sim'), { d: r.d, log: true, base: 0, min: lo / pad, max: hi * pad, ticks: logTicks(lo / pad, hi * pad), fmt: (v, l) => l ? money(v) : axis(v), s: [{ name: '權益', color: '--opt', v: r.v }] });
   document.querySelectorAll('#i-pre button').forEach(b => b.setAttribute('aria-pressed', Math.abs(b.dataset.u - S.unit) < .01));
   return f;
 }
-$('#i-pre').innerHTML = [[+per(O.f).toFixed(1), '全凱莉'], [+per(O.f / 2).toFixed(1), '半凱莉'], [8, '程式設定'], [15, '保守']].map(([u, n]) => `<button type="button" data-u="${u}">${n} ${u} 萬</button>`).join('');
+$('#i-pre').innerHTML = [[+per(O.f).toFixed(1), '全凱莉'], [+per(O.f / 2).toFixed(1), '半凱莉'], [8, '程式設定'], [20, '保守']].map(([u, n]) => `<button type="button" data-u="${u}">${n} ${u} 萬</button>`).join('');
 const setUnit = (v, from) => { if (!(v >= .5 && v <= 100)) return; S.unit = v; if (from !== 'n') $('#i-unit').value = v; if (from !== 'r') $('#i-unit-r').value = v; paint(); };
 $('#i-unit').addEventListener('input', e => setUnit(+e.target.value, 'n')); $('#i-unit-r').addEventListener('input', e => setUnit(+e.target.value, 'r'));
 $('#i-unit').addEventListener('change', e => { e.target.value = S.unit; });
@@ -241,7 +243,7 @@ $('#i-comp').addEventListener('click', e => { if (!e.target.dataset.c) return; S
 /* 逐年、回撤、情境 */
 const up = OPT.yr.opt.filter(v => v > 0).length, beat = OPT.yr.opt.filter((v, i) => v > OPT.yr.tw[i]).length;
 set('#yr-note', `${OPT.yr.y.length} 個年度裡 ${up} 年賺錢、${beat} 年贏過加權指數。2012 年自 11 月 21 日起算，2026 年到 ${OPT.asof.slice(5).replace('-', ' 月 ')} 日。`);
-set('#dd-note', `最深在 ${M['回撤低點'].slice(0, 7).replace('-', ' 年 ')} 月。單期的虧損有上限，連續虧損沒有：每期最多虧約 5%，虧的期數一多，就會疊成這麼深的回撤。`);
+set('#dd-note', `最深在 ${M['回撤低點'].slice(0, 4)} 年 ${+M['回撤低點'].slice(5, 7)} 月。單期的虧損有上限，連續虧損沒有：每期最多虧約 5%，虧的期數一多，就會疊成這麼深的回撤。`);
 tb('#t-yr', ['年', 'Put 價差', '加權指數'], OPT.yr.y.map((y, i) => [y, pct(OPT.yr.opt[i]), pct(OPT.yr.tw[i])]));
 const NM = { '主要': '主要（網頁上的曲線）', '滑價加倍（兩腳都吃對手價）': '滑價加倍', '不複利（組數一直用起始本金算）': '不複利' };
 tb('#t-case', ['情境', '期末權益', '年化', '最大回撤', '賣出期數', '勝率', '每組每期損益'], OPT.stats.filter(r => !r['情境'].startsWith('固定')).map(r => [NM[r['情境']] || r['情境'], wan(r['期末權益']), pct(r['年化%']), pct(r['最大回撤%']), r['有賣'], r['勝率%'] + '%', num(r['每組每期元']) + ' 元']), 0);
@@ -252,14 +254,15 @@ let race, pay, ky, yb, dd, lastK = -1;
 SC.race = p => { const k = race(clamp(seg(p, 0, .92), .02, 1)); if (k === lastK) return; lastK = k; const d = E.d[k]; set('#r-yr', `${d.slice(0, 4)} 年 ${+d.slice(5, 7)} 月`); for (const q of ['opt', 'nf', 'tw']) set('#r-' + q, wan(E[q][k] * OPT.eq0)); };
 SC['s-pay'] = p => pay(p < .3 ? 150 - seg(p, 0, .28) * 130 : p < .62 ? 20 - seg(p, .3, .6) * 75 : -55 - seg(p, .62, .95) * 225);
 SC['s-win'] = p => { const t = ease(seg(p, 0, .28)); set('#o-p', (O.p * 100 * t).toFixed(1) + '%'); const e = ease(seg(p, .3, .58)); $('#o-split').style.clipPath = `inset(0 ${(100 - e * 100).toFixed(1)}% 0 0)`; };
-SC['s-kelly'] = p => { const [f, g] = ky(p < .64 ? seg(p, .46, .62) * .212 : p < .8 ? .212 + seg(p, .7, .8) * .192 : .404 + seg(p, .8, .97) * .596); set('#ky-u', f > .004 ? `每 ${per(f).toFixed(1)} 萬一口` : ''); set('#ky-f', p1(f)); set('#ky-g', pct(g)); };
+const KX = .2, KA = LOSS / OPT.unit / KX, KB = O.f / KX;
+SC['s-kelly'] = p => { const [f, g] = ky((p < .64 ? seg(p, .46, .62) * KA : p < .8 ? KA + seg(p, .7, .8) * (KB - KA) : KB + seg(p, .8, .97) * (1 - KB))); set('#ky-u', f > .004 ? `每 ${per(f).toFixed(1)} 萬一口` : ''); set('#ky-f', p1(f)); set('#ky-g', pct(g)); };
 SC['s-yr'] = p => yb(seg(p, .04, .85));
 SC['s-dd'] = p => dd(Math.max(.02, seg(p, .04, .88)));
 onResize(() => {
   race = lineChart($('#c-race'), { d: E.d, base: 1, log: true, min: .7, max: 8, ticks: [1, 2, 4], fmt: (v, l) => l ? wan(v * OPT.eq0) : v * OPT.eq0 / 1e4 + ' 萬',
     s: [{ name: '加權指數', color: '--base', v: E.tw }, { name: '不看濾網', color: '--crit', v: E.nf, dash: true }, { name: 'Put 價差', color: '--opt', v: E.opt }] }); lastK = -1;
   pay = payoff($('#c-pay'), 150, 65);
-  ky = kellyCurve($('#c-kelly'), { r: R, perYear: PY, marks: [{ f: LOSS / OPT.unit, name: '程式 8 萬', color: '--opt', big: true, dx: -12, anchor: 'end' }, { f: O.f, name: `全凱莉 ${per(O.f).toFixed(1)} 萬`, color: '--srf' }] });
+  ky = kellyCurve($('#c-kelly'), { r: R, perYear: PY, marks: [{ f: LOSS / OPT.unit, name: '程式 8 萬', color: '--opt', big: true, dx: -12, anchor: 'end' }, { f: O.f, name: `全凱莉 ${per(O.f).toFixed(1)} 萬`, color: '--srf', dx: 4, anchor: 'start' }] });
   paint();
   yb = yearBars($('#c-yr'), { y: OPT.yr.y, s: [{ name: 'Put 價差', color: '--opt', v: OPT.yr.opt }, { name: '加權指數', color: '--base', v: OPT.yr.tw }] });
   dd = lineChart($('#c-dd'), { d: E.d, base: 0, min: -50, max: 0, ticks: [0, -10, -20, -30, -40], fmt: v => v ? '−' + Math.abs(v) + '%' : '0%', s: [{ name: '加權指數', color: '--base', v: OPT.dd.tw, label: false }, { name: 'Put 價差', color: '--opt', v: OPT.dd.opt, fill: true, label: false }] });
